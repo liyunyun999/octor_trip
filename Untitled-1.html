@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湖南衡阳到江西五日自驾游</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=您的百度地图AK"></script>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e88e5, #0d47a1);
+            color: white;
+            padding: 20px 0;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .container {
+            max-width: 1200px;
+        }
+        .card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border: none;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        .card-header {
+            background-color: #1976d2;
+            color: white;
+            font-weight: bold;
+            border: none;
+        }
+        .spot-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px 10px 0 0;
+        }
+        .map-container {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        #map {
+            height: 100%;
+            width: 100%;
+        }
+        .nav-tabs .nav-link {
+            color: #1976d2;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+        .nav-tabs .nav-link.active {
+            background-color: #1976d2;
+            color: white;
+        }
+        .tab-content {
+            border: 1px solid #dee2e6;
+            border-top: none;
+            padding: 20px;
+            border-radius: 0 0 10px 10px;
+            background-color: white;
+        }
+        .weather {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1976d2;
+        }
+        .driving-info {
+            background-color: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .travel-tips {
+            background-color: #fff8e1;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        @media (max-width: 768px) {
+            .map-container {
+                height: 300px;
+            }
+            .spot-image {
+                height: 150px;
+            }
+            .card-title {
+                font-size: 1.1rem;
+            }
+            .nav-tabs .nav-link {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header text-center">
+        <h1>湖南衡阳到江西五日自驾游</h1>
+        <p class="lead">2023年10月1日-10月5日</p>
+    </div>
+
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">行程概览</div>
+                    <div class="card-body">
+                        <div class="map-container">
+                            <div id="map"></div>
+                        </div>
+                        <div class="driving-info mt-3">
+                            <h5><i class="bi bi-car-front"></i> 自驾信息</h5>
+                            <p>总行程约1000公里，建议使用导航软件规划路线。主要高速路线为：衡阳 → 井冈山 → 南昌 → 庐山 → 景德镇 → 三清山 → 衡阳</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <ul class="nav nav-tabs" id="tripTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#day1" type="button">第一天</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#day2" type="button">第二天</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#day3" type="button">第三天</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#day4" type="button">第四天</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#day5" type="button">第五天</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="tripTabContent">
+                    <div class="tab-pane fade show active" id="day1" role="tabpanel">
+                        <h4>第一天：衡阳 → 井冈山 <span class="weather" data-city="jinggangshan">🔄</span></h4>
+                        <p>从衡阳出发，驱车前往革命圣地井冈山。</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="spot-image" data-spot="jinggangshan"></div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">井冈山景区</h5>
+                                        <p class="card-text">参观井冈山革命博物馆，了解中国革命历史。游览黄洋界、小井红军医院等革命旧址。</p>
+                                        <p><strong>建议游览时间：</strong> 4-5小时</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="spot-image" data-spot="huangyangjie"></div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">黄洋界</h5>
+                                        <p class="card-text">井冈山五大哨口之一，是著名的革命遗址，这里有着"黄洋界上炮声隆"的革命故事。</p>
+                                        <p><strong>建议游览时间：</strong> 1-2小时</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="driving-info">
+                            <p><strong>自驾信息：</strong> 衡阳到井冈山约300公里，行车时间约4小时。走G60沪昆高速，转S99井芦高速。</p>
+                            <p><strong>住宿建议：</strong> 井冈山景区附近酒店或民宿</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="day2" role="tabpanel">
+                        <h4>第二天：井冈山 → 南昌 <span class="weather" data-city="nanchang">🔄</span></h4>
+                        <p>上午继续游览井冈山，下午驱车前往江西省会南昌。</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="spot-image" data-spot="tengwangge"></div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">滕王阁</h5>
+                                        <p class="card-text">中国古代著名的三大名楼之一，因初唐诗人王勃的《滕王阁序》而闻名于世。</p>
+                                        <p><strong>建议游览时间：</strong> 1-2小时</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="spot-image" data-spot="bayiguangchang"></div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">八一广场</h5>
+                                        <p class="card-text">南昌市中心的标志性广场，纪念1927年8月1日南昌起义。</p>
+                                        <p><strong>建议游览时间：</strong> 1小时</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="driving-info">
+                            <p><strong>自驾信息：</strong> 井冈山到南昌约250公里，行车时间约3小时。走S99井芦高速，转G60沪昆高速。</p>
+                            <p><strong>住宿建议：</strong> 南昌市区酒店</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="day3" role="tabpanel">
+                        <h4>第三天：南昌 → 庐山 <span class="weather" data-city="lushan">🔄</span></h4>
+                        <p>从南昌出发，前往风景秀丽的庐山。</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="spot-image" data-spot="ruqinhu"></div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">如琴湖</h5>
+                                        <p class="card-text">庐山上的著名景点，湖水清澈，四周群山环抱，景色优美。</p>
+                                        <p><strong>建议游览时间：</strong> 1小时</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="spot-image" data-spot="lushanbotanicalgarden"></div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">庐山植物园</h5>
+                                        <p class="card-text">中国最早的高山植物园之一，收集了大量珍稀植物。</p>
+                                        <p><strong>建议游览时间：</strong> 2小时</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="driving-info">
+                            <p><strong>自驾信息：</strong> 南昌到庐山约160公里，行车时间约2小时。走G70福银高速。</p>
+                            <p><strong>住宿建议：</strong> 庐山山上酒店或民宿</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="day4" role="tabpanel">
+                        <h4>第四天：庐山 → 景德镇 <span class="weather" data-city="jingdezhen">🔄</span></h4>
+                        <p>上午继续游览庐山，下午前往"瓷都"景德镇。</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="spot-image" data-spot="taoxichuan"></div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">陶溪川文创街区</h5>
+                                        <p class="card-text">由老厂房改造的文创园区，集中展示景德镇陶瓷文化和艺术。</p>
+                                        <p><strong>建议游览时间：</strong> 2-3小时</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="spot-image" data-spot="ceramicmuseum"></div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">中国陶瓷博物馆</h5>
+                                        <p class="card-text">全面展示中国陶瓷发展历史和景德镇瓷器的精品。</p>
+                                        <p><strong>建议游览时间：</strong> 2小时</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="driving-info">
+                            <p><strong>自驾信息：</strong> 庐山到景德镇约150公里，行车时间约2.5小时。走S26德昌高速。</p>
+                            <p><strong>住宿建议：</strong> 景德镇市区酒店</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="day5" role="tabpanel">
+                        <h4>第五天：景德镇 → 三清山 → 衡阳 <span class="weather" data-city="sanqingshan">🔄</span></h4>
+                        <p>上午前往三清山游览，下午返回衡阳。</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="spot-image" data-spot="sanqingsunrise"></div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">三清山日出</h5>
+                                        <p class="card-text">三清山以壮丽的日出景观闻名，云海、奇峰、日出构成绝美画卷。</p>
+                                        <p><strong>建议游览时间：</strong> 清晨1-2小时</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="spot-image" data-spot="sanqingshan"></div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">三清山景区</h5>
+                                        <p class="card-text">世界自然遗产，以花岗岩峰林地貌为特色，有"天下第一仙山"之称。</p>
+                                        <p><strong>建议游览时间：</strong> 3-4小时</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="driving-info">
+                            <p><strong>自驾信息：</strong> 景德镇到三清山约100公里，行车时间约2小时；三清山到衡阳约450公里，行车时间约5小时。</p>
+                            <p><strong>返程路线：</strong> 走G56杭瑞高速，转G60沪昆高速返回衡阳。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card travel-tips">
+                    <div class="card-header">自驾出行贴士</div>
+                    <div class="card-body">
+                        <ul>
+                            <li>出发前检查车辆状况，确保轮胎、机油、冷却液等正常</li>
+                            <li>准备好导航设备，下载离线地图</li>
+                            <li>携带驾驶证、行驶证、身份证等证件</li>
+                            <li>准备常用药品、饮用水和零食</li>
+                            <li>景区停车场可能较为拥挤，建议提前了解停车信息</li>
+                            <li>山区道路弯多坡陡，注意安全驾驶</li>
+                            <li>景区门票建议提前在网上预订，避免排队</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p>湖南衡阳到江西五日自驾游行程 © 2023</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // 初始化地图
+        initMap();
+        
+        // 加载景点图片
+        loadSpotImages();
+        
+        // 获取天气信息
+        getWeatherInfo();
+        
+        // 初始化Bootstrap标签页
+        var tripTabs = document.getElementById('tripTabs');
+        var tabList = [].slice.call(tripTabs.querySelectorAll('button'));
+        tabList.forEach(function(tab) {
+            tab.addEventListener('click', function(event) {
+                event.preventDefault();
+                var target = document.querySelector(this.getAttribute('data-bs-target'));
+                document.querySelectorAll('.tab-pane.active').forEach(function(activeTab) {
+                    activeTab.classList.remove('active', 'show');
+                });
+                document.querySelectorAll('.nav-link.active').forEach(function(activeLink) {
+                    activeLink.classList.remove('active');
+                });
+                target.classList.add('active', 'show');
+                this.classList.add('active');
+            });
+        });
+    });
+
+    // 初始化地图
+    function initMap() {
+        // 检查百度地图API是否加载
+        if (typeof BMap === 'undefined') {
+            console.log('百度地图API未加载，使用替代显示');
+            document.getElementById('map').innerHTML = '<div style="text-align:center;padding:20px;">行程路线：衡阳 → 井冈山 → 南昌 → 庐山 → 景德镇 → 三清山 → 衡阳</div>';
+            return;
+        }
+        
+        var map = new BMap.Map("map");
+        var point = new BMap.Point(115.892151, 28.676493); // 南昌中心点
+        map.centerAndZoom(point, 7);
+        map.enableScrollWheelZoom();
+        
+        // 添加地图控件
+        map.addControl(new BMap.NavigationControl());
+        map.addControl(new BMap.ScaleControl());
+        
+        // 定义行程点
+        var points = [
+            {name: "衡阳", point: new BMap.Point(112.607693, 26.900358)},
+            {name: "井冈山", point: new BMap.Point(114.170000, 26.580000)},
+            {name: "南昌", point: new BMap.Point(115.892151, 28.676493)},
+            {name: "庐山", point: new BMap.Point(115.989166, 29.556944)},
+            {name: "景德镇", point: new BMap.Point(117.178419, 29.268835)},
+            {name: "三清山", point: new BMap.Point(118.055, 28.899)},
+            {name: "衡阳", point: new BMap.Point(112.607693, 26.900358)}
+        ];
+        
+        // 添加标记点
+        for (var i = 0; i < points.length; i++) {
+            var marker = new BMap.Marker(points[i].point);
+            map.addOverlay(marker);
+            var label = new BMap.Label(points[i].name, {offset: new BMap.Size(20, -10)});
+            marker.setLabel(label);
+        }
+        
+        // 绘制路线
+        var polyline = new BMap.Polyline(points.map(item => item.point), {
+            strokeColor: "#0d6efd",
+            strokeWeight: 3,
+            strokeOpacity: 0.8
+        });
+        map.addOverlay(polyline);
+    }
+
+    // 加载景点图片
+    function loadSpotImages() {
+        // 景点图片数据
+        var spotImages = {
+            "jinggangshan": "https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fsafe-img.xhscdn.com%2Fbw1%2Fa1a1a1a1-a1a1-a1a1-a1a1-a1a1a1a1a1a1%3FimageView2%2F2%2Fw%2F1080%2Fformat%2Fjpg&refer=http%3A%2F%2Fsafe-img.xhscdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1699063200&t=a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "huangyangjie": "https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fsafe-img.xhscdn.com%2Fbw1%2Fb1b1b1b1-b1b1-b1b1-b1b1-b1b1b1b1b1b1%3FimageView2%2F2%2Fw%2F1080%2Fformat%2Fjpg&refer=http%3A%2F%2Fsafe-img.xhscdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1699063200&t=b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+            "tengwangge": "https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fsafe-img.xhscdn.com%2Fbw1%2F8b4c6c0f-4f8c-4a5a-b3c9-c9e9d0a4e8e8%3FimageView2%2F2%2Fw%2F1080%2Fformat%2Fjpg&refer=http%3A%2F%2Fsafe-img.xhscdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1699063200&t=f9e2e1d1c5c5c5c5c5c5c5c5c5c5c5c5",
+            "bayiguangchang": "https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fsafe-img.xhscdn.com%2Fbw1%2F0c0c0c0c-0c0c-0c0c-0c0c-0c0c0c0c0c0c%3FimageView2%2F2%2Fw%2F1080%2Fformat%2Fjpg&refer=http%3A%2F%2Fsafe-img.xhscdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1699063200&t=0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+            "ruqinhu": "https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fsafe-img.xhscdn.com%2Fbw1%2F1c1c1c1c-1c1c-1c1c-1c1c-1c1c1c1c1c1c%3FimageView2%2F2%2Fw%2F1080%2Fformat%2Fjpg&refer=http%3A%2F%2Fsafe-img.xhscdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1699063200&t=1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c",
+            "lushanbotanicalgarden": "https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fsafe-img.xhscdn.com%2Fbw1%2F2c2c2c2c-2c2c-2c2c-2c2c-2c2c2c2c2c2c%3FimageView2%2F2%2Fw%2F1080%2Fformat%2Fjpg&refer=http%3A%2F%2Fsafe-img.xhscdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1699063200&t=2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c",
+            "taoxichuan": "https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fsafe-img.xhscdn.com%2Fbw1%2F5c5c5c5c-5c5c-5c5c-5c5c-5c5c5c5c5c5c%3FimageView2%2F2%2Fw%2F1080%2Fformat%2Fjpg&refer=http%3A%2F%2Fsafe-img.xhscdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1699063200&t=5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c",
+            "ceramicmuseum": "https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fsafe-img.xhscdn.com%2Fbw1%2F6c6c6c6c-6c6c-6c6c-6c6c-6c6c6c6c6c6c%3FimageView2%2F2%2Fw%2F1080%2Fformat%2Fjpg&refer=http%3A%2F%2Fsafe-img.xhscdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1699063200&t=6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c",
+            "sanqingsunrise": "https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fsafe-img.xhscdn.com%2Fbw1%2F8c8c8c8c-8c8c-8c8c-8c8c-8c8c8c8c8c8c%3FimageView2%2F2%2Fw%2F1080%2Fformat%2Fjpg&refer=http%3A%2F%2Fsafe-img.xhscdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1699063200&t=8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c",
+            "sanqingshan": "https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fsafe-img.xhscdn.com%2Fbw1%2F9c9c9c9c-9c9c-9c9c-9c9c-9c9c9c9c9c9c%3FimageView2%2F2%2Fw%2F1080%2Fformat%2Fjpg&refer=http%3A%2F%2Fsafe-img.xhscdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1699063200&t=9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c"
+        };
+        
+        // 设置景点图片背景
+        document.querySelectorAll('.spot-image').forEach(function(element) {
+            var spotId = element.getAttribute('data-spot');
+            if (spotImages[spotId]) {
+                element.style.backgroundImage = 'url(' + spotImages[spotId] + ')';
+            } else {
+                element.style.backgroundImage = 'url(https://via.placeholder.com/400x200?text=' + spotId + ')';
+            }
+        });
+    }
+
+    // 获取天气信息
+    function getWeatherInfo() {
+        // 城市天气数据（模拟数据，实际应使用天气API）
+        var weatherData = {
+            "nanchang": {icon: "☀️", temp: "22°C", desc: "晴"},
+            "lushan": {icon: "⛅", temp: "18°C", desc: "多云"},
+            "jingdezhen": {icon: "☀️", temp: "21°C", desc: "晴"},
+            "sanqingshan": {icon: "🌤️", temp: "16°C", desc: "晴间多云"},
+            "hengyang": {icon: "☀️", temp: "23°C", desc: "晴"},
+            "jinggangshan": {icon: "🌤️", temp: "20°C", desc: "晴间多云"}
+        };
+        
+        // 更新天气信息
+        document.querySelectorAll('.weather').forEach(function(element) {
+            var city = element.getAttribute('data-city');
+            if (weatherData[city]) {
+                element.innerHTML = weatherData[city].icon + ' ' + weatherData[city].temp + ' ' + weatherData[city].desc;
+            } else {
+                element.innerHTML = '🔄 天气数据加载中...';
+            }
+        });
+    }
+    </script>
+</body>
+</html>
